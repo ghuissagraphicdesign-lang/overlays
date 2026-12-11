@@ -28,6 +28,7 @@ clip-path:inset(0 0 0 100% round 1.4vh);animation:unroll .9s cubic-bezier(.65,0,
 @keyframes txtout{to{opacity:0;transform:translateX(-3vh)}}
 @keyframes rollup{to{clip-path:inset(0 0 0 100% round 1.4vh)}}
 @keyframes rollout{to{opacity:0;transform:translateX(-40vh) rotate(-300deg)}}
+.wait,.wait *{visibility:hidden;animation:none!important}
 </style>
 <div class="w"><div class="row" id="r"></div></div>
 <script>
@@ -44,10 +45,12 @@ const make=key=>{const d=P[key]||P.nabil,t=d[2],c=C[t]||["#5f8f74","#3f6b54"],e=
 e.className="row";e.style.setProperty("--c1",c[0]);e.style.setProperty("--c2",c[1]);
 const dir=/[\u0600-\u06FF]/.test(d[0])?"rtl":"ltr";
 e.innerHTML=`<div class="disc">${t?I[t]:'<i class="mk"></i>'}</div><div class="bar"><span class="n" dir="${dir}">${d[0]}</span><span class="s">${d[1]||"كنيسة طريق يسوع"}</span></div>`;
-r.appendChild(e);fit();return e};
+r.appendChild(e);return e};
 const fit=()=>{const s=Math.min(1,.94*innerWidth/r.scrollWidth,.9*innerHeight/r.scrollHeight);document.querySelector(".w").style.transform=`translate(-50%,-50%) scale(${s})`};
 // كل شريط يبقى 10 ثوان ثم يخرج بعكس دخوله.
 // مواقع التواصل: فيسبوك ثم يوتيوب ثم إنستغرام يدخلون واحدا بعد الآخر ويصطفون بجانب بعض في طابور، ثم يخرجون بنفس الترتيب.
 const L=k=="social"?["fb","yt","ig"]:[k],GAP=1200,HOLD=10000;
-document.fonts.ready.then(()=>{L.forEach((key,i)=>setTimeout(()=>{const e=make(key);setTimeout(()=>e.classList.add("out"),HOLD-i*GAP+i*600)},i*GAP))});
+// كل الأشرطة تُبنى مخفية أولا ليُحسب الحجم مرة واحدة فلا يتغير، ثم يظهر كل واحد 10 ثوان ويخرج بنفس الترتيب
+document.fonts.ready.then(()=>{const E=L.map(key=>{const e=make(key);e.classList.add("wait");return e});fit();
+E.forEach((e,i)=>{setTimeout(()=>e.classList.remove("wait"),i*GAP);setTimeout(()=>e.classList.add("out"),i*GAP+HOLD)})});
 </script>
