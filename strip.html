@@ -4,7 +4,7 @@
 html,body{margin:0;background:transparent;overflow:hidden;width:100vw;height:100vh;font-family:Tajawal,sans-serif}
 *{box-sizing:border-box}
 .w{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.row{display:flex;align-items:center}
+#r{display:flex;flex-direction:column;align-items:flex-start;gap:3vh}.row{display:flex;align-items:center}
 .disc{position:relative;z-index:3;width:22vh;height:22vh;border-radius:50%;flex:none;display:grid;place-items:center;
 background:radial-gradient(circle at 35% 30%,#fff,#eef0f2 60%,#d9dde1);box-shadow:0 1.6vh 3vh rgba(0,0,0,.28),inset 0 -.8vh 1.4vh rgba(0,0,0,.08),inset 0 .6vh 1vh #fff;
 animation:roll 1s cubic-bezier(.2,.8,.2,1) both}
@@ -39,17 +39,15 @@ yt:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.
 ig:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>',
 web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>'};
 const k=new URLSearchParams(location.search).get("p")||"nabil",r=document.getElementById("r");
-// social: فيسبوك ثم يوتيوب ثم إنستغرام بالترتيب، كل واحد 6 ثوان، ويتكرر
-const show=key=>{const d=P[key]||P.nabil,t=d[2];
-const C={fb:["#2a8fb0","#1a6585"],yt:["#c9473b","#922c24"],ig:["#b5527e","#7d3a73"],web:["#c8674a","#99462f"]},c=C[t]||["#5f8f74","#3f6b54"];
-r.style.setProperty("--c1",c[0]);r.style.setProperty("--c2",c[1]);
+const C={fb:["#2a8fb0","#1a6585"],yt:["#c9473b","#922c24"],ig:["#b5527e","#7d3a73"],web:["#c8674a","#99462f"]};
+const make=key=>{const d=P[key]||P.nabil,t=d[2],c=C[t]||["#5f8f74","#3f6b54"],e=document.createElement("div");
+e.className="row";e.style.setProperty("--c1",c[0]);e.style.setProperty("--c2",c[1]);
 const dir=/[\u0600-\u06FF]/.test(d[0])?"rtl":"ltr";
-r.innerHTML=`<div class="disc">${t?I[t]:'<i class="mk"></i>'}</div><div class="bar"><span class="n" dir="${dir}">${d[0]}</span><span class="s">${d[1]||"كنيسة طريق يسوع"}</span></div>`;fit()};
-const fit=()=>{const s=Math.min(1,.9*innerWidth/r.offsetWidth);document.querySelector(".w").style.transform=`translate(-50%,-50%) scale(${s})`};document.fonts.ready.then(fit);
-// الأسماء: تبقى 10 ثوان ثم تخرج. مواقع التواصل: فيسبوك ثم يوتيوب ثم إنستغرام، كل واحد 7 ثوان، ثم تخرج
-const out=()=>r.classList.add("out"),OUT=1900;
-const L=k=="social"?["fb","yt","ig"]:[k];let i=0;
-const next=()=>{r.classList.remove("out");show(L[i]);
-setTimeout(()=>{out();if(++i<L.length)setTimeout(next,OUT)},L.length>1?7000:10000)};
-next();
+e.innerHTML=`<div class="disc">${t?I[t]:'<i class="mk"></i>'}</div><div class="bar"><span class="n" dir="${dir}">${d[0]}</span><span class="s">${d[1]||"كنيسة طريق يسوع"}</span></div>`;
+r.appendChild(e);fit();return e};
+const fit=()=>{const s=Math.min(1,.9*innerWidth/r.offsetWidth,.9*innerHeight/r.offsetHeight);document.querySelector(".w").style.transform=`translate(-50%,-50%) scale(${s})`};
+// كل شريط يبقى 10 ثوان ثم يخرج بعكس دخوله.
+// مواقع التواصل: فيسبوك ثم يوتيوب ثم إنستغرام يدخلون واحدا بعد الآخر ويصطفون فوق بعض، ثم يخرجون بنفس الترتيب.
+const L=k=="social"?["fb","yt","ig"]:[k],GAP=1200,HOLD=10000;
+document.fonts.ready.then(()=>{L.forEach((key,i)=>setTimeout(()=>{const e=make(key);setTimeout(()=>e.classList.add("out"),HOLD-i*GAP+i*600)},i*GAP))});
 </script>
