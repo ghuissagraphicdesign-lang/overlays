@@ -7,11 +7,12 @@ html,body{margin:0;background:transparent;overflow:hidden;width:100vw;height:100
 .ic{width:12vh;height:12vh;border-radius:3.2vh;display:grid;place-items:center;flex:none;animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
 .ic i{width:7.6vh;height:7.6vh;border-radius:2vh;display:grid;place-items:center;background:var(--c)}
 .ic svg{width:5.2vh}
-.av{width:10vh;height:10vh;border-radius:50%;flex:none;display:grid;place-items:center;padding:0;animation:pop .7s .55s cubic-bezier(.34,1.56,.64,1) both}
+.av{width:12vh;height:12vh;border-radius:50%;flex:none;display:grid;place-items:center;padding:0;animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
+.si{width:8.4vh;height:8.4vh;border-radius:50%;display:grid;place-items:center;background:var(--c)}.si svg{width:5.4vh}.n{unicode-bidi:plaintext}
 .av img{width:8.4vh;height:8.4vh;border-radius:50%;background:#fff}
-.pl{height:12vh;border-radius:6vh;display:flex;flex-direction:column;justify-content:center;padding:0 3.4vh 0 4vh;clip-path:inset(0 0 0 100% round 6vh);animation:wp .9s .8s cubic-bezier(.65,0,.35,1) forwards}
-.n{color:#fff;font-weight:700;font-size:4vh;line-height:1.25;white-space:nowrap;text-shadow:0 .2vh .8vh rgba(0,0,0,.45);animation:up .6s 1.25s both}
-.b{align-self:flex-start;margin-top:.6vh;background:var(--c);color:#fff;font-weight:700;font-size:2.3vh;padding:.35vh 1.6vh;border-radius:1vh;white-space:nowrap;animation:up .6s 1.45s both}
+.pl{height:12vh;border-radius:6vh;display:flex;flex-direction:column;justify-content:center;padding:0 3.4vh 0 4vh;clip-path:inset(0 0 0 100% round 6vh);animation:wp .9s .55s cubic-bezier(.65,0,.35,1) forwards}
+.n{color:#fff;font-weight:700;font-size:4vh;line-height:1.25;white-space:nowrap;text-shadow:0 .2vh .8vh rgba(0,0,0,.45);animation:up .6s 1s both}
+.b{align-self:flex-start;margin-top:.6vh;background:var(--c);color:#fff;font-weight:700;font-size:2.3vh;padding:.35vh 1.6vh;border-radius:1vh;white-space:nowrap;animation:up .6s 1.2s both}
 @keyframes pop{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:scale(1)}}
 @keyframes wp{to{clip-path:inset(0 0 0 0 round 6vh)}}
 @keyframes up{from{opacity:0;transform:translateY(1.5vh)}}
@@ -26,10 +27,10 @@ const P={
  nabil:["الأخ نبيل","المتكلم","cr","#C21F30"],
  mody:["الأخ مودي نجيب","كنيسة طريق يسوع","cr","#223F99"],
  mounes:["القس مؤنس دميان","كنيسة طريق يسوع","cr","#C21F30"],
- fb:["كنيسة طريق يسوع","تابعنا على فيسبوك","fb","#1877F2"],
- yt:["كنيسة طريق يسوع","اشترك في القناة","yt","#FF0000"],
- ig:["كنيسة طريق يسوع","تابعنا على إنستغرام","ig","linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"]};
+ fb:["JWF Church","تابعنا على فيسبوك","fb","#1877F2"],
+ yt:["@jesuswayfellowship9086","اشترك في القناة","yt","#FF0000"],
+ ig:["@jwfellowship","تابعنا على إنستغرام","ig","linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"]};
 const k=new URLSearchParams(location.search).get("p")||"nabil",d=P[k]||P.nabil;
 document.documentElement.style.setProperty("--c",d[3]);
-w.innerHTML=`<div class="ic glass"><i>${I[d[2]]}</i></div><div class="av glass"><img src="${L}"></div><div class="pl glass"><div class="n">${d[0]}</div><div class="b">${d[1]}</div></div>`;
+w.innerHTML=(d[2]=="cr"?`<div class="av glass"><img src="${L}"></div>`:`<div class="av glass"><i class="si">${I[d[2]]}</i></div>`)+`<div class="pl glass"><div class="n">${d[0]}</div><div class="b">${d[1]}</div></div>`;
 </script>
