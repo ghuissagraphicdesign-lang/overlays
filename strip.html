@@ -29,9 +29,15 @@ const I={fb:'<svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .4-
 yt:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>',
 ig:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>',
 web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>'};
-const d=P[new URLSearchParams(location.search).get("p")]||P.nabil,t=d[2],r=document.getElementById("r");
-const C={fb:["#2a8fb0","#1a6585"],yt:["#c9473b","#922c24"],ig:["#b5527e","#7d3a73"],web:["#c8674a","#99462f"]},c=C[t]||["#5f8f74","#3f6b54"];r.style.setProperty("--c1",c[0]);r.style.setProperty("--c2",c[1]);
-const dir=/[؀-ۿ]/.test(d[0])?"rtl":"ltr";
-r.innerHTML=`<div class="disc">${t?I[t]:'<i class="mk"></i>'}</div><div class="bar"><span class="n" dir="${dir}">${d[0]}</span><span class="s">${d[1]||"كنيسة طريق يسوع"}</span></div>`;
-const fit=()=>{const s=Math.min(1,.9*innerWidth/r.offsetWidth);document.querySelector(".w").style.transform=`translate(-50%,-50%) scale(${s})`};document.fonts.ready.then(fit);fit();
+const k=new URLSearchParams(location.search).get("p")||"nabil",r=document.getElementById("r");
+// social: فيسبوك ثم يوتيوب ثم إنستغرام بالترتيب، كل واحد 6 ثوان، ويتكرر
+const show=key=>{const d=P[key]||P.nabil,t=d[2];
+const C={fb:["#2a8fb0","#1a6585"],yt:["#c9473b","#922c24"],ig:["#b5527e","#7d3a73"],web:["#c8674a","#99462f"]},c=C[t]||["#5f8f74","#3f6b54"];
+r.style.setProperty("--c1",c[0]);r.style.setProperty("--c2",c[1]);r.style.opacity=1;
+const dir=/[\u0600-\u06FF]/.test(d[0])?"rtl":"ltr";
+r.innerHTML=`<div class="disc">${t?I[t]:'<i class="mk"></i>'}</div><div class="bar"><span class="n" dir="${dir}">${d[0]}</span><span class="s">${d[1]||"كنيسة طريق يسوع"}</span></div>`;fit()};
+const fit=()=>{const s=Math.min(1,.9*innerWidth/r.offsetWidth);document.querySelector(".w").style.transform=`translate(-50%,-50%) scale(${s})`};document.fonts.ready.then(fit);
+if(k=="social"){const L=["fb","yt","ig"];let i=0;r.style.transition="opacity .5s";show(L[0]);
+setInterval(()=>{r.style.opacity=0;setTimeout(()=>show(L[i=(i+1)%L.length]),550)},6000)}else show(k);
+
 </script>
