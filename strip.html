@@ -19,6 +19,15 @@ clip-path:inset(0 0 0 100% round 1.4vh);animation:unroll .9s cubic-bezier(.65,0,
 .n{color:#fff;font-weight:800;font-size:7vh;line-height:1.3;margin-bottom:1.4vh;white-space:nowrap;font-family:Almarai;animation:txt .6s cubic-bezier(.2,.8,.2,1) 1.15s both}
 .s{color:rgba(255,255,255,.9);font-size:3.4vh;line-height:1.3;white-space:nowrap;animation:txt .6s cubic-bezier(.2,.8,.2,1) 1.3s both}
 @keyframes txt{from{opacity:0;transform:translateX(-3vh)}}
+
+/* الخروج: نفس الدخول بالعكس — الكتابة ثم الشريط ثم الدائرة */
+.out .s{animation:txtout .4s cubic-bezier(.4,0,1,1) forwards}
+.out .n{animation:txtout .4s cubic-bezier(.4,0,1,1) .1s forwards}
+.out .bar{clip-path:inset(-3vh -3vh -3vh -3vh round 1.4vh);animation:rollup .8s cubic-bezier(.65,0,.35,1) .4s forwards}
+.out .disc{animation:rollout .9s cubic-bezier(.8,0,.8,.2) 1s forwards}
+@keyframes txtout{to{opacity:0;transform:translateX(-3vh)}}
+@keyframes rollup{to{clip-path:inset(0 0 0 100% round 1.4vh)}}
+@keyframes rollout{to{opacity:0;transform:translateX(-40vh) rotate(-300deg)}}
 </style>
 <div class="w"><div class="row" id="r"></div></div>
 <script>
@@ -33,11 +42,14 @@ const k=new URLSearchParams(location.search).get("p")||"nabil",r=document.getEle
 // social: فيسبوك ثم يوتيوب ثم إنستغرام بالترتيب، كل واحد 6 ثوان، ويتكرر
 const show=key=>{const d=P[key]||P.nabil,t=d[2];
 const C={fb:["#2a8fb0","#1a6585"],yt:["#c9473b","#922c24"],ig:["#b5527e","#7d3a73"],web:["#c8674a","#99462f"]},c=C[t]||["#5f8f74","#3f6b54"];
-r.style.setProperty("--c1",c[0]);r.style.setProperty("--c2",c[1]);r.style.opacity=1;
+r.style.setProperty("--c1",c[0]);r.style.setProperty("--c2",c[1]);
 const dir=/[\u0600-\u06FF]/.test(d[0])?"rtl":"ltr";
 r.innerHTML=`<div class="disc">${t?I[t]:'<i class="mk"></i>'}</div><div class="bar"><span class="n" dir="${dir}">${d[0]}</span><span class="s">${d[1]||"كنيسة طريق يسوع"}</span></div>`;fit()};
 const fit=()=>{const s=Math.min(1,.9*innerWidth/r.offsetWidth);document.querySelector(".w").style.transform=`translate(-50%,-50%) scale(${s})`};document.fonts.ready.then(fit);
-if(k=="social"){const L=["fb","yt","ig"];let i=0;r.style.transition="opacity .5s";show(L[0]);
-setInterval(()=>{r.style.opacity=0;setTimeout(()=>show(L[i=(i+1)%L.length]),550)},6000)}else show(k);
-
+// الأسماء: تبقى 10 ثوان ثم تخرج. مواقع التواصل: فيسبوك ثم يوتيوب ثم إنستغرام، كل واحد 7 ثوان، ثم تخرج
+const out=()=>r.classList.add("out"),OUT=1900;
+const L=k=="social"?["fb","yt","ig"]:[k];let i=0;
+const next=()=>{r.classList.remove("out");show(L[i]);
+setTimeout(()=>{out();if(++i<L.length)setTimeout(next,OUT)},L.length>1?7000:10000)};
+next();
 </script>
